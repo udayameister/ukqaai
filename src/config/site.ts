@@ -78,6 +78,13 @@ export const site = {
     // Web3Forms access keys are public by design (they can only email info@ukqaai.com).
     web3formsKey: import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '04461f73-4d5a-496e-af60-ff49c50b8c9a',
     gaMeasurementId: import.meta.env.VITE_GA_MEASUREMENT_ID ?? '',
+    /**
+     * Supabase (internship registrations database + admin panel).
+     * Both values are public by design: the database's security rules decide who can read what.
+     * Find them in Supabase → Project Settings → API.
+     */
+    supabaseUrl: import.meta.env.VITE_SUPABASE_URL || '',
+    supabaseAnonKey: import.meta.env.VITE_SUPABASE_ANON_KEY || '',
   },
 
   /**

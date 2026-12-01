@@ -2,7 +2,7 @@ import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
 import { StaticRouter } from 'react-router-dom'
 import App from './App'
-import { getPageMeta, notFoundMeta, pages } from './data/pages'
+import { adminMeta, getPageMeta, notFoundMeta, pages } from './data/pages'
 import { renderHead } from './utils/seo'
 
 export function render(url: string) {
@@ -18,3 +18,4 @@ export function render(url: string) {
 }
 
 export const routes = pages
+export const extraRoutes = [adminMeta]

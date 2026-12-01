@@ -223,3 +223,17 @@
   .aurora, .text-gradient, .hero-rise > *, .marquee-track, .scroll-cue { animation: none !important; }
   .marquee { overflow-x: auto; }
 }
+
+/* Printed admin reports: page content only */
+@media print {
+  header, footer, [aria-label="Cookie consent"], a[href="#main"] { display: none !important; }
+  :root, .dark {
+    --bg: #ffffff; --surface: #ffffff; --surface-2: #eeeeee; --fg: #111111; --muted: #444444;
+    --line: #cccccc; --brand: #222222; --accent: #222222; color-scheme: light;
+  }
+  body { background: #fff !important; color: #111 !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  [role="status"].fixed { display: none !important; }
+  .card { border-color: #ccc !important; background: #fff !important; box-shadow: none !important; }
+  @page { margin: 14mm; }
+}

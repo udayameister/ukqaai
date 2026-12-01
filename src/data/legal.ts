@@ -48,7 +48,7 @@ export const legalPages: LegalPage[] = [
       {
         heading: 'Service providers',
         paragraphs: [
-          'Contact form submissions are delivered to our inbox through a form-processing service (Web3Forms). The website is hosted on GitHub Pages. If analytics is enabled and you consent, Google Analytics 4 is used. The Contact page embeds Google Maps. A simple visit counter (Abacus) counts one visit per browser session; it stores no cookies and no personal details. These providers process data on our behalf under their own privacy terms and may process it outside India.',
+          'Contact form submissions are delivered to our inbox through a form-processing service (Web3Forms). Internship applications, including any resume you upload, are stored in a secure database (Supabase) that only our authorised staff can access, and are kept only as long as needed for recruitment. The website is hosted on GitHub Pages. If analytics is enabled and you consent, Google Analytics 4 is used. The Contact page embeds Google Maps. A simple visit counter (Abacus) counts one visit per browser session; it stores no cookies and no personal details. These providers process data on our behalf under their own privacy terms and may process it outside India.',
         ],
       },
       {

@@ -12,6 +12,7 @@ import JobDetail from '@/pages/JobDetail'
 import Contact from '@/pages/Contact'
 import Legal from '@/pages/Legal'
 import NotFound from '@/pages/NotFound'
+import Admin from '@/pages/Admin'
 import { legalPages } from '@/data/legal'
 
 export default function App() {
@@ -29,6 +30,7 @@ export default function App() {
         <Route path="careers/:slug" element={<JobDetail />} />
         <Route path="contact" element={<Contact />} />
         {legalPages.map((p) => <Route key={p.path} path={p.path.slice(1)} element={<Legal />} />)}
+        <Route path="admin" element={<Admin />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

@@ -1,8 +1,9 @@
-import { useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { site } from '@/config/site'
 import type { JobOpening } from '@/data/careers'
 import { submitToWeb3Forms } from '@/utils/web3forms'
+import { APPLICATIONS_TABLE, RESUME_BUCKET, databaseConfigured, getSupabase } from '@/utils/supabase'
 import { Icon } from './Icon'
 
 const fieldsInit = {
@@ -28,7 +29,9 @@ function startMonths() {
   return out
 }
 
-function validate(f: Fields): Errors {
+const MAX_PDF = 5 * 1024 * 1024
+
+function validate(f: Fields, file: File | null, canUpload: boolean): Errors {
   const e: Errors = {}
   if (f.name.trim().length < 2) e.name = 'Please enter your full name.'
   if (!EMAIL_RE.test(f.email.trim())) e.email = 'Please enter a valid email address.'
@@ -40,7 +43,13 @@ function validate(f: Fields): Errors {
   if (!f.track) e.track = 'Please choose an internship track.'
   if (!f.duration) e.duration = 'Please choose a duration.'
   if (!f.startMonth) e.startMonth = 'Please choose a preferred start month.'
-  if (!URL_RE.test(f.resume.trim())) e.resume = 'Please paste a link to your resume (Google Drive, OneDrive or similar) starting with https://'
+  if (file) {
+    if (file.type !== 'application/pdf' && !/\.pdf$/i.test(file.name)) e.resume = 'Please upload your resume as a PDF file.'
+    else if (file.size > MAX_PDF) e.resume = 'Your PDF is larger than 5 MB. Please upload a smaller file or paste a link instead.'
+  } else if (!f.resume.trim()) {
+    e.resume = canUpload ? 'Please upload your resume (PDF) or paste a link to it.' : 'Please paste a link to your resume (Google Drive, OneDrive or similar) starting with https://'
+  }
+  if (f.resume.trim() && !URL_RE.test(f.resume.trim())) e.resume = 'Please enter a full resume link starting with https://'
   if (f.portfolio.trim() && !URL_RE.test(f.portfolio.trim())) e.portfolio = 'Please enter a full link starting with https://'
   if (f.motivation.trim().length < 50) e.motivation = 'Please write at least 50 characters about why you want this internship.'
   if (!f.consent) e.consent = 'Please confirm you agree to us using your details for this application.'
@@ -56,6 +65,9 @@ export function ApplicationForm({ job }: { job: JobOpening }) {
   const startedAt = useRef(Date.now())
   const statusRef = useRef<HTMLDivElement>(null)
   const months = startMonths()
+  const [file, setFile] = useState<File | null>(null)
+  const [canUpload, setCanUpload] = useState(false)
+  useEffect(() => setCanUpload(databaseConfigured()), [])
 
   const set = <K extends Key>(k: K, v: Fields[K]) => {
     setF((p) => ({ ...p, [k]: v }))
@@ -65,7 +77,7 @@ export function ApplicationForm({ job }: { job: JobOpening }) {
 
   async function onSubmit(ev: FormEvent) {
     ev.preventDefault()
-    const errs = validate(f)
+    const errs = validate(f, file, canUpload)
     setErrors(errs)
     if (Object.keys(errs).length) {
       setState('error'); setMsg(`Please correct the ${Object.keys(errs).length} highlighted field(s).`); focusStatus()
@@ -73,40 +85,99 @@ export function ApplicationForm({ job }: { job: JobOpening }) {
       document.getElementById(`app-${first}`)?.focus()
       return
     }
-    if (!site.integrations.web3formsKey) {
+    if (!canUpload && !site.integrations.web3formsKey) {
       setState('error'); setMsg(`Online applications are not connected yet. Please email your resume to ${site.contact.email}.`); focusStatus(); return
     }
     if (honeypot || Date.now() - startedAt.current < 5000) {
       setState('error'); setMsg('Your application could not be sent. Please wait a moment and try again.'); return
     }
     setState('sending')
-    try {
-      await submitToWeb3Forms({
-        subject: `[Internship application] ${f.name.trim()} — ${f.track}`,
-        'Position': job.title,
-        'Full name': f.name.trim(),
-        email: f.email.trim(),
-        'Mobile number': f.phone.trim(),
-        'City / State': f.city.trim() || '—',
-        'College': f.college.trim(),
-        'University': f.university.trim() || '—',
-        'Degree': f.degree,
-        'Branch / Department': f.branch.trim(),
-        'Year of study': f.year,
-        'Graduation year': f.gradYear.trim(),
-        'CGPA / Percentage': f.cgpa.trim() || '—',
-        'Preferred track': f.track,
-        'Preferred duration': f.duration,
-        'Preferred start month': f.startMonth,
-        'Resume link': f.resume.trim(),
-        'GitHub / LinkedIn / Portfolio': f.portfolio.trim() || '—',
-        'Skills': f.skills.trim() || '—',
-        'Why this internship': f.motivation.trim(),
-        'Consent': 'Yes — agreed to privacy policy',
-      })
-      setState('success'); setF(fieldsInit)
-    } catch {
-      setState('error'); setMsg(`Sorry, your application could not be sent. Please try again, or email your resume to ${site.contact.email}.`)
+    const id = crypto.randomUUID()
+    let savedToDatabase = false
+    let resumePath: string | null = null
+
+    // 1. Save to the database (with the resume file), when it is connected.
+    if (canUpload) {
+      try {
+        const db = await getSupabase()
+        if (file) {
+          setMsg('Uploading your resume…')
+          resumePath = `${id}/resume.pdf`
+          const up = await db.storage.from(RESUME_BUCKET).upload(resumePath, file, { contentType: 'application/pdf', upsert: false })
+          if (up.error) throw up.error
+        }
+        const ins = await db.from(APPLICATIONS_TABLE).insert({
+          id,
+          job_slug: job.slug,
+          full_name: f.name.trim(),
+          email: f.email.trim().toLowerCase(),
+          phone: f.phone.trim(),
+          city: f.city.trim() || null,
+          college: f.college.trim(),
+          university: f.university.trim() || null,
+          degree: f.degree,
+          branch: f.branch.trim(),
+          year_of_study: f.year,
+          graduation_year: Number(f.gradYear.trim()),
+          cgpa: f.cgpa.trim() || null,
+          track: f.track,
+          duration: f.duration,
+          start_month: f.startMonth,
+          resume_path: resumePath,
+          resume_url: f.resume.trim() || null,
+          portfolio_url: f.portfolio.trim() || null,
+          skills: f.skills.trim() || null,
+          motivation: f.motivation.trim(),
+          consent: true,
+        })
+        if (ins.error) throw ins.error
+        savedToDatabase = true
+      } catch {
+        savedToDatabase = false
+      }
+    }
+
+    // 2. Email notification to the team (also the fallback when the database is unavailable).
+    let emailed = false
+    if (site.integrations.web3formsKey && (savedToDatabase || !file)) {
+      try {
+        await submitToWeb3Forms({
+          subject: `[Internship application] ${f.name.trim()} — ${f.track}`,
+          'Position': job.title,
+          'Reference': savedToDatabase ? `Saved in admin panel (ID ${id.slice(0, 8)})` : 'Not saved in database — email only',
+          'Full name': f.name.trim(),
+          email: f.email.trim(),
+          'Mobile number': f.phone.trim(),
+          'City / State': f.city.trim() || '—',
+          'College': f.college.trim(),
+          'University': f.university.trim() || '—',
+          'Degree': f.degree,
+          'Branch / Department': f.branch.trim(),
+          'Year of study': f.year,
+          'Graduation year': f.gradYear.trim(),
+          'CGPA / Percentage': f.cgpa.trim() || '—',
+          'Preferred track': f.track,
+          'Preferred duration': f.duration,
+          'Preferred start month': f.startMonth,
+          'Resume': resumePath ? 'PDF uploaded — open it from the admin panel' : f.resume.trim(),
+          'GitHub / LinkedIn / Portfolio': f.portfolio.trim() || '—',
+          'Skills': f.skills.trim() || '—',
+          'Why this internship': f.motivation.trim(),
+          'Consent': 'Yes — agreed to privacy policy',
+        })
+        emailed = true
+      } catch {
+        emailed = false
+      }
+    }
+
+    if (savedToDatabase || emailed) {
+      setState('success'); setF(fieldsInit); setFile(null)
+    } else {
+      setState('error')
+      setMsg(file && canUpload
+        ? `Sorry, your application could not be saved. Please try again in a few minutes, or paste a resume link instead of uploading, or email your resume to ${site.contact.email}.`
+        : `Sorry, your application could not be sent. Please try again, or email your resume to ${site.contact.email}.`)
     }
     focusStatus()
   }
@@ -197,8 +268,23 @@ export function ApplicationForm({ job }: { job: JobOpening }) {
         <legend className="font-display text-lg font-semibold">4. Resume & skills</legend>
         <div className="mt-4 grid gap-5">
           <div>
-            {Text({ k: 'resume', label: 'Resume link', type: 'url', placeholder: 'https://drive.google.com/…', maxLength: 500 })}
-            <p className="mt-1.5 text-xs text-muted">Upload your resume (PDF) to Google Drive or OneDrive, set sharing to “Anyone with the link can view”, and paste the link here.</p>
+            <Label k="resume" optional={false}>Resume</Label>
+            {canUpload && (
+              <div className={`mt-2 rounded-xl border border-dashed p-4 ${errors.resume ? 'border-red-500' : 'border-line'}`}>
+                <input
+                  id="app-resume-file"
+                  type="file"
+                  accept="application/pdf,.pdf"
+                  onChange={(e) => { setFile(e.target.files?.[0] ?? null); if (errors.resume) setErrors((p) => ({ ...p, resume: undefined })) }}
+                  className="block w-full text-sm text-muted file:mr-4 file:rounded-full file:border-0 file:bg-brand/10 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-brand hover:file:bg-brand/20"
+                  aria-describedby="resume-help"
+                />
+                <p id="resume-help" className="mt-2 text-xs text-muted">Upload a PDF (max 5 MB){file ? ` — selected: ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)` : ''}. Or paste a link below instead.</p>
+              </div>
+            )}
+            <input id="app-resume" name="resume" type="url" value={f.resume} onChange={(e) => set('resume', e.target.value)} placeholder={canUpload ? 'Or paste a link: https://drive.google.com/…' : 'https://drive.google.com/…'} maxLength={500} className={`${input} ${b('resume')}`} {...aria('resume')} />
+            <Err k="resume" />
+            {!canUpload && <p className="mt-1.5 text-xs text-muted">Upload your resume (PDF) to Google Drive or OneDrive, set sharing to “Anyone with the link can view”, and paste the link here.</p>}
           </div>
           {Text({ k: 'portfolio', label: 'GitHub / LinkedIn / Portfolio', optional: true, type: 'url', placeholder: 'https://github.com/yourname', maxLength: 300 })}
           <div>
@@ -230,7 +316,7 @@ export function ApplicationForm({ job }: { job: JobOpening }) {
 
       <div className="mt-7 flex flex-wrap items-center gap-4">
         <button type="submit" disabled={state === 'sending'} className="bg-brand-gradient inline-flex min-h-11 items-center gap-2 rounded-full px-6 text-sm font-semibold text-white transition hover:brightness-110 disabled:opacity-60">
-          {state === 'sending' ? <><Icon name="loader" className="h-4 w-4 animate-spin" />Submitting…</> : <>Submit application<Icon name="send" className="h-4 w-4" /></>}
+          {state === 'sending' ? <><Icon name="loader" className="h-4 w-4 animate-spin" />{msg && msg.startsWith('Uploading') ? 'Uploading resume…' : 'Submitting…'}</> : <>Submit application<Icon name="send" className="h-4 w-4" /></>}
         </button>
         <p className="text-xs text-muted">Problems with the form? Email your resume to <a className="text-brand underline underline-offset-4" href={`mailto:${site.contact.email}?subject=${encodeURIComponent('Internship application')}`}>{site.contact.email}</a>.</p>
       </div>

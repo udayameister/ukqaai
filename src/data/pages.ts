@@ -111,6 +111,13 @@ export const pages: PageMeta[] = [
   { path: '/accessibility', title: 'Accessibility Statement', description: 'Our commitment to making the UKQAAI Technologies website accessible, targeting WCAG 2.2 AA.', crumbs: [{ name: 'Accessibility', path: '/accessibility' }], changefreq: 'yearly', priority: 0.3 },
 ]
 
+export const adminMeta: PageMeta = {
+  path: '/admin',
+  title: 'Admin',
+  description: 'UKQAAI Technologies admin panel.',
+  noindex: true,
+}
+
 export const notFoundMeta: PageMeta = {
   path: '/404',
   title: 'Page Not Found',
@@ -120,4 +127,4 @@ export const notFoundMeta: PageMeta = {
 
 const normalise = (p: string) => (p.length > 1 ? p.replace(/\/+$/, '') : p)
 export const getPageMeta = (pathname: string): PageMeta =>
-  pages.find((p) => p.path === normalise(pathname)) ?? notFoundMeta
+  pages.find((p) => p.path === normalise(pathname)) ?? (normalise(pathname) === '/admin' ? adminMeta : notFoundMeta)

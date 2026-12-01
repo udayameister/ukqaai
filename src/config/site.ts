@@ -83,8 +83,11 @@ export const site = {
      * Both values are public by design: the database's security rules decide who can read what.
      * Find them in Supabase → Project Settings → API.
      */
-    supabaseUrl: import.meta.env.VITE_SUPABASE_URL || '',
-    supabaseAnonKey: import.meta.env.VITE_SUPABASE_ANON_KEY || '',
+    supabaseUrl: import.meta.env.VITE_SUPABASE_URL || 'https://eeujxngymmevahjhhgvp.supabase.co',
+    supabaseAnonKey:
+      import.meta.env.VITE_SUPABASE_ANON_KEY ||
+      // Public anon key: safe in the browser; access is enforced by Row Level Security.
+      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVldWp4bmd5bW1ldmFoamhoZ3ZwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMjg4NjYsImV4cCI6MjExMTcwNDg2Nn0.iGVnkFeZjCu_3KyTty_RXvfqqipQo8t00TiBsxB3iA4',
   },
 
   /**

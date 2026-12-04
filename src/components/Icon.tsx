@@ -2,7 +2,8 @@ import {
   ArrowRight, ArrowUpRight, Atom, BookOpen, Brain, Briefcase, Building2, CircleAlert, CircleCheck, Code, Compass, Cpu,
   Factory, FileText, FlaskConical, Gauge, Globe, GraduationCap, Handshake, HeartPulse, Layers, Lightbulb, Link,
   LoaderCircle, Lock, Mail, MapPin, Microscope, Network, Orbit, Rocket, Scale, ScanLine, School, Search, Send,
-  ShieldCheck, Sparkles, Target, Users, Workflow, type LucideProps,
+  ShieldCheck, Sparkles, Target, Users, Workflow, CirclePlay, CalendarDays, Clock, Printer, Flag, ChevronDown, Award,
+  ListChecks, type LucideProps,
 } from 'lucide-react'
 
 const icons = {
@@ -12,7 +13,8 @@ const icons = {
   heart: HeartPulse, layers: Layers, lightbulb: Lightbulb, link: Link, loader: LoaderCircle, lock: Lock, mail: Mail,
   mapPin: MapPin, microscope: Microscope, network: Network, orbit: Orbit, rocket: Rocket, scale: Scale, scan: ScanLine,
   school: School, search: Search, send: Send, shield: ShieldCheck, sparkles: Sparkles, target: Target, users: Users,
-  workflow: Workflow,
+  workflow: Workflow, play: CirclePlay, calendar: CalendarDays, clock: Clock, printer: Printer, flag: Flag,
+  chevronDown: ChevronDown, award: Award, listChecks: ListChecks,
 } as const
 
 export type IconName = keyof typeof icons

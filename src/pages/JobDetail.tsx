@@ -4,6 +4,7 @@ import { ApplicationForm } from '@/components/ApplicationForm'
 import { Icon, type IconName } from '@/components/Icon'
 import { Badge, ButtonLink, CheckList, Section } from '@/components/ui'
 import { getJob } from '@/data/careers'
+import { phases, scheduleFacts } from '@/data/internshipSchedule'
 import NotFound from './NotFound'
 
 export default function JobDetail() {
@@ -56,6 +57,25 @@ export default function JobDetail() {
               </ul>
             </section>
 
+            {job.slug === 'engineering-internship' && (
+              <section aria-labelledby="schedule">
+                <h2 id="schedule" className="text-2xl font-semibold">90-day schedule &amp; syllabus</h2>
+                <p className="mt-2 text-muted">
+                  A structured, week-by-week plan with a syllabus, hands-on tasks, a deliverable and free video lessons for every week ({scheduleFacts.hoursPerWeek} a week). A shorter 60-day version is available for the 2-month option.
+                </p>
+                <ol className="mt-5 grid gap-3 sm:grid-cols-2">
+                  {phases.map((p, i) => (
+                    <li key={p.id} className="card p-4">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-brand">Days {p.days[0]}–{p.days[1]}</span>
+                      <h3 className="mt-1 text-base font-semibold">Phase {i + 1}: {p.title}</h3>
+                      <p className="mt-1 text-sm text-muted">{p.summary}</p>
+                    </li>
+                  ))}
+                </ol>
+                <ButtonLink to={`/careers/${job.slug}/schedule`} icon="calendar" className="mt-5">View the full 90-day schedule</ButtonLink>
+              </section>
+            )}
+
             <section aria-labelledby="resp">
               <h2 id="resp" className="text-2xl font-semibold">What you will do</h2>
               <div className="mt-4"><CheckList items={job.responsibilities} /></div>
@@ -97,6 +117,9 @@ export default function JobDetail() {
                 ))}
               </dl>
               <ButtonLink to="#apply" className="mt-6 w-full">Apply now</ButtonLink>
+              {job.slug === 'engineering-internship' && (
+                <ButtonLink to={`/careers/${job.slug}/schedule`} variant="secondary" icon="calendar" className="mt-3 w-full">90-day schedule</ButtonLink>
+              )}
             </div>
           </aside>
         </div>

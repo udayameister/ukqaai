@@ -9,6 +9,7 @@ import Research from '@/pages/Research'
 import Industries from '@/pages/Industries'
 import Careers from '@/pages/Careers'
 import JobDetail from '@/pages/JobDetail'
+import InternshipSchedule from '@/pages/InternshipSchedule'
 import Contact from '@/pages/Contact'
 import Legal from '@/pages/Legal'
 import NotFound from '@/pages/NotFound'
@@ -28,6 +29,7 @@ export default function App() {
         <Route path="industries" element={<Industries />} />
         <Route path="careers" element={<Careers />} />
         <Route path="careers/:slug" element={<JobDetail />} />
+        <Route path="careers/:slug/schedule" element={<InternshipSchedule />} />
         <Route path="contact" element={<Contact />} />
         {legalPages.map((p) => <Route key={p.path} path={p.path.slice(1)} element={<Legal />} />)}
         <Route path="admin" element={<Admin />} />

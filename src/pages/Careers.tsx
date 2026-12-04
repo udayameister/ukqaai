@@ -61,6 +61,9 @@ export default function Careers() {
                 <div className="mt-6 flex flex-wrap gap-3">
                   <ButtonLink to={`/careers/${o.slug}#apply`}>Apply now</ButtonLink>
                   <ButtonLink to={`/careers/${o.slug}`} variant="secondary" icon={null}>View full details</ButtonLink>
+                  {o.slug === 'engineering-internship' && (
+                    <ButtonLink to={`/careers/${o.slug}/schedule`} variant="ghost" icon="calendar">90-day schedule &amp; syllabus</ButtonLink>
+                  )}
                 </div>
               </li>
             ))}

@@ -96,6 +96,21 @@ export const pages: PageMeta[] = [
     changefreq: 'weekly' as const,
     priority: 0.7,
   })),
+  ...openJobs
+    .filter((j) => j.slug === 'engineering-internship')
+    .map((j) => ({
+      path: `/careers/${j.slug}/schedule`,
+      title: '90-Day Internship Schedule & Syllabus with Video Lessons',
+      description:
+        'Week-by-week 90-day internship plan: foundations, syllabus for AI & ML, web, research, data analytics and IoT tracks, a guided project and free YouTube lessons.',
+      crumbs: [
+        { name: 'Careers', path: '/careers' },
+        { name: 'Internship', path: `/careers/${j.slug}` },
+        { name: '90-day schedule', path: `/careers/${j.slug}/schedule` },
+      ],
+      changefreq: 'monthly' as const,
+      priority: 0.6,
+    })),
   {
     path: '/contact',
     title: 'Contact Us',

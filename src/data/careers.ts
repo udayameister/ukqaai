@@ -90,7 +90,7 @@ export const jobs: JobOpening[] = [
       'Outstanding interns may be considered for future opportunities with UKQAAI',
     ],
     process: [
-      { title: 'Apply online', description: 'Complete the application form on this page with your details and a link to your resume.' },
+      { title: 'Apply online', description: 'Complete the application form on this page and upload your resume (PDF) or share a link to it.' },
       { title: 'Application review', description: 'We review every application and shortlist candidates by track.' },
       { title: 'Online interaction', description: 'Shortlisted students are invited by email to a short online discussion or simple task.' },
       { title: 'Offer & onboarding', description: 'Selected interns receive an offer email with the start date, track and schedule.' },

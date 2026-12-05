@@ -49,9 +49,9 @@ export const pages: PageMeta[] = [
   },
   {
     path: '/services',
-    title: 'Services — AI, EdTech, Research, Software, Training, IoT & Quantum',
+    title: 'Services — AI, EdTech, Research, Software, Training, HR, IoT & Quantum',
     description:
-      'Explore UKQAAI services: AI and machine learning, EdTech, research computing, software development, training and FDPs, IoT and quantum research.',
+      'Explore UKQAAI services: AI and ML, EdTech, research computing, software, training and FDPs, HR for faculty and institutions, IoT and quantum research.',
     crumbs: [{ name: 'Services', path: '/services' }],
     priority: 0.9,
   },

@@ -279,6 +279,45 @@ const allServices: Service[] = [
       { title: 'Assess & certify', description: 'Assignments or quizzes, feedback collection and participation or completion certificates.' },
     ],
   },
+  {
+    slug: 'hr-services',
+    title: 'HR Services for Faculty & Educational Institutions',
+    shortTitle: 'HR for Faculty & Institutions',
+    icon: 'users',
+    status: 'available',
+    summary:
+      'Faculty recruitment, HR policies, appraisal, onboarding and career support for colleges, universities, schools and the faculty who work in them.',
+    ctaTitle: 'Discuss faculty recruitment or HR support for your institution',
+    seoTitle: 'HR Services for Faculty, Colleges, Universities and Schools',
+    seoDescription:
+      'Academic HR services: faculty recruitment and screening, HR policies, appraisal systems, onboarding, HR records and career support for faculty and educational institutions.',
+    intro:
+      'Hiring and retaining good faculty is one of the most important decisions an institution makes. Drawing on more than 16 years in higher education and our faculty-hiring platform AcadexMatch, we help colleges, universities and schools recruit the right people, run fair and transparent HR processes, and support faculty in building their careers.',
+    problems: [
+      'Faculty positions that stay vacant for long periods or attract unsuitable applicants',
+      'Shortlisting and interviews that take up senior faculty time without a clear process',
+      'Appraisal, workload and promotion processes that are manual, inconsistent or poorly documented',
+      'Faculty records that are hard to compile for accreditation, audits and approvals',
+      'Faculty who need guidance on applications, interviews, research profiles and career growth',
+    ],
+    offerings: [
+      { title: 'Faculty recruitment & search', description: 'Job descriptions, advertising through AcadexMatch and other channels, candidate sourcing and screening against the qualifications your institution requires.' },
+      { title: 'Shortlisting & interview support', description: 'Structured screening, scoring rubrics, demo-lecture and interview panel coordination, and reference checks.' },
+      { title: 'HR policies & service rules', description: 'Drafting and reviewing recruitment, leave, workload, conduct and promotion policies, prepared with reference to the regulator norms your institution follows.' },
+      { title: 'Performance appraisal systems', description: 'Fair, evidence-based appraisal frameworks covering teaching, research, administration and student feedback, with digital forms and reports.' },
+      { title: 'Onboarding & induction', description: 'Induction programmes, mentoring plans and documentation so new faculty become effective quickly.' },
+      { title: 'HR records & accreditation data', description: 'Organised faculty databases and reports that make it easier to prepare data for NAAC, NBA, NIRF and other submissions.' },
+      { title: 'Career services for faculty', description: 'CV and research-profile review, interview preparation, and guidance on Google Scholar, ORCID and publication records.' },
+    ],
+    stack: ['AcadexMatch', 'Structured interviews', 'Scoring rubrics', 'Appraisal frameworks', 'Digital HR forms', 'Faculty databases', 'Analytics dashboards', 'Google Workspace / Microsoft 365'],
+    industries: ['Engineering colleges', 'Universities', 'Arts & science colleges', 'Schools', 'Training institutes', 'Faculty & job seekers'],
+    approach: [
+      { title: 'Understand needs', description: 'Discuss positions, timelines, current HR processes and the norms your institution must follow.' },
+      { title: 'Plan & design', description: 'Agree a recruitment plan, policy scope or appraisal framework, with clear deliverables and responsibilities.' },
+      { title: 'Execute together', description: 'Run sourcing, screening, interviews or policy work with your team, sharing progress at each stage.' },
+      { title: 'Review & support', description: 'Review outcomes, hand over documentation and templates, and provide follow-up support.' },
+    ],
+  },
 ]
 
 /** Available services first, then in-development, then research — order otherwise as written above. */

@@ -78,9 +78,9 @@ const allServices: Service[] = [
     status: 'available',
     summary:
       'AI-powered learning platforms, academic recruitment, intelligent assessment and educational analytics — built by people who have taught for years.',
-    seoTitle: 'EdTech Development Company — AI Learning & Academic Platforms',
+    seoTitle: 'EdTech Development: AI Learning Platforms',
     seoDescription:
-      'EdTech development: AI-powered learning platforms, academic recruitment solutions, intelligent assessment systems, learning management and educational analytics.',
+      'EdTech development: AI-powered learning platforms, academic recruitment, intelligent assessment, learning management and educational analytics.',
     intro:
       'Our team brings long first-hand experience of teaching and academic administration. We build education platforms that respect how institutions actually work — and we run our own, including the AcadexMatch academic recruitment platform.',
     problems: [
@@ -115,7 +115,7 @@ const allServices: Service[] = [
       'Research software, deep learning research solutions, medical imaging and brain connectomics, scientific data analytics and research automation.',
     seoTitle: 'Research Software & Scientific Computing Solutions',
     seoDescription:
-      'Research software development, deep learning research solutions, medical imaging and brain connectomics, scientific data analytics and academic technology consulting.',
+      'Research software, deep learning for medical imaging and brain connectomics, scientific data analytics and academic technology consulting.',
     intro:
       'Research-driven development is part of who we are. Our founder’s doctoral work in graph neural networks and brain connectome analysis informs how we help researchers turn methods into reproducible, well-engineered software.',
     problems: [
@@ -184,7 +184,7 @@ const allServices: Service[] = [
     status: 'developing',
     summary:
       'IoT applications, smart monitoring, sensor integration and IoT analytics — an emerging practice, scoped project by project.',
-    seoTitle: 'IoT Solutions — Applications, Monitoring & Analytics',
+    seoTitle: 'IoT Solutions: Monitoring & Analytics',
     seoDescription:
       'IoT application development, smart monitoring solutions, sensor integration and IoT data analytics from UKQAAI Technologies.',
     intro:
@@ -251,9 +251,9 @@ const allServices: Service[] = [
     summary:
       'Hands-on training on recent technologies for IT professionals, college and school faculty, and students — workshops, seminars, FDPs and custom programmes.',
     ctaTitle: 'Plan a training programme, workshop or FDP',
-    seoTitle: 'AI & Technology Training, Workshops, Seminars and FDPs',
+    seoTitle: 'AI Training, Workshops, Seminars & FDPs',
     seoDescription:
-      'Training on AI, machine learning, generative AI and modern software for IT professionals, faculty development programmes (FDPs), workshops, seminars and student training.',
+      'AI, machine learning and generative AI training: faculty development programmes (FDPs), workshops, seminars, IT professional and student training.',
     intro:
       'With more than 16 years of teaching experience and active research in AI, we design and deliver practical training on recent technologies. Programmes are offered for IT professionals, for faculty in colleges, universities and schools, and as special training for students — online or at your campus or office.',
     problems: [
@@ -288,7 +288,7 @@ const allServices: Service[] = [
     summary:
       'Faculty recruitment, HR policies, appraisal, onboarding and career support for colleges, universities and schools in India and abroad, and for the faculty who work in them.',
     ctaTitle: 'Discuss faculty recruitment or HR support for your institution',
-    seoTitle: 'HR Services for Faculty and Institutions in India and Abroad',
+    seoTitle: 'HR Services for Faculty & Institutions',
     seoDescription:
       'Academic HR for institutions in India and abroad: faculty recruitment, international hiring, HR policies, appraisal, onboarding and faculty career support.',
     intro:

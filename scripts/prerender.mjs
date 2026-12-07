@@ -36,10 +36,13 @@ const urls = routes
   .filter((r) => !r.noindex)
   .map((r) => {
     const loc = r.path === '/' ? `${SITE}/` : `${SITE}${r.path}/`
-    return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${r.changefreq ?? 'monthly'}</changefreq>\n    <priority>${(r.priority ?? 0.5).toFixed(1)}</priority>\n  </url>`
+    const video = r.path === '/'
+      ? `\n    <video:video>\n      <video:thumbnail_loc>${SITE}/media/ukqaai-promo-poster.jpg</video:thumbnail_loc>\n      <video:title>UKQAAI Technologies — company introduction</video:title>\n      <video:description>A 30-second introduction to UKQAAI Technologies: AI and machine learning, software and SaaS, EdTech, research computing, training and FDPs, HR services, IoT and quantum R&amp;D, and our platforms AcadexMatch and TheSchoolTeacher.</video:description>\n      <video:content_loc>${SITE}/media/ukqaai-promo.mp4</video:content_loc>\n      <video:duration>30</video:duration>\n      <video:publication_date>2026-12-07T12:00:00+05:30</video:publication_date>\n      <video:family_friendly>yes</video:family_friendly>\n    </video:video>`
+      : ''
+    return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${r.changefreq ?? 'monthly'}</changefreq>\n    <priority>${(r.priority ?? 0.5).toFixed(1)}</priority>${video}\n  </url>`
   })
   .join('\n')
-fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`)
+fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n${urls}\n</urlset>\n`)
 fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${SITE}/sitemap.xml\n`)
 fs.writeFileSync(path.join(dist, '.nojekyll'), '')
 fs.rmSync(ssrDir, { recursive: true, force: true })

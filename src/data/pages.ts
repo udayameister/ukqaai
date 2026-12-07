@@ -32,7 +32,7 @@ const servicePages: PageMeta[] = services.map((s) => ({
 export const pages: PageMeta[] = [
   {
     path: '/',
-    title: 'UKQAAI Technologies — AI, Software Engineering & Research Innovation',
+    title: 'UKQAAI Technologies: AI, Software & Research Company',
     fullTitle: true,
     description:
       'UKQAAI Technologies is an AI development company delivering machine learning, software engineering, EdTech and research-driven technology solutions.',
@@ -49,7 +49,7 @@ export const pages: PageMeta[] = [
   },
   {
     path: '/services',
-    title: 'Services — AI, EdTech, Research, Software, Training, HR, IoT & Quantum',
+    title: 'IT, AI, EdTech, Training & HR Services',
     description:
       'Explore UKQAAI services: AI and ML, EdTech, research computing, software, training and FDPs, HR for faculty and institutions, IoT and quantum research.',
     crumbs: [{ name: 'Services', path: '/services' }],
@@ -90,7 +90,7 @@ export const pages: PageMeta[] = [
   },
   ...openJobs.map((j) => ({
     path: `/careers/${j.slug}`,
-    title: `${j.title} — Apply Online`,
+    title: j.seoTitle ?? `${j.title} — Apply Online`,
     description: j.seoDescription,
     crumbs: [{ name: 'Careers', path: '/careers' }, { name: 'Internship', path: `/careers/${j.slug}` }],
     changefreq: 'weekly' as const,
@@ -100,7 +100,7 @@ export const pages: PageMeta[] = [
     .filter((j) => j.slug === 'engineering-internship')
     .map((j) => ({
       path: `/careers/${j.slug}/schedule`,
-      title: '90-Day Internship Schedule & Syllabus with Video Lessons',
+      title: '90-Day Internship Schedule & Syllabus',
       description:
         'Week-by-week 90-day internship plan: foundations, syllabus for AI & ML, web, research, data analytics and IoT tracks, a guided project and free YouTube lessons.',
       crumbs: [

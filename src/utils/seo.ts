@@ -3,11 +3,17 @@ import type { PageMeta } from '@/data/pages'
 import { services } from '@/data/services'
 import { products } from '@/data/products'
 import { openJobs } from '@/data/careers'
+import { trackPlans, scheduleFacts } from '@/data/internshipSchedule'
 
 /** Public URL for a route — trailing slash to match GitHub Pages folder URLs. */
 export const absoluteUrl = (path: string) => `${site.url}${path === '/' ? '/' : `${path}/`}`
 
-export const pageTitle = (m: PageMeta) => (m.fullTitle ? m.title : `${m.title} | ${site.name}`)
+/** Page title with the brand; uses the short brand when the full one would push it past ~60 characters (Google's display limit). */
+export const pageTitle = (m: PageMeta) => {
+  if (m.fullTitle) return m.title
+  const full = `${m.title} | ${site.name}`
+  return full.length <= 60 ? full : `${m.title} | ${site.shortName}`
+}
 
 const organization = {
   '@type': 'Organization',
@@ -29,12 +35,73 @@ const organization = {
   },
   areaServed: 'Worldwide',
   sameAs: site.social.map((s) => s.url).filter(Boolean),
-  founder: site.leadership.map((l) => ({ '@type': 'Person', name: l.name })),
+  slogan: 'Quantum and AI solution for everything',
+  contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer service', email: site.contact.email, areaServed: ['IN', 'Worldwide'], availableLanguage: ['English', 'Tamil'] }],
+  knowsAbout: ['Artificial intelligence', 'Machine learning', 'Generative AI', 'Software development', 'SaaS', 'EdTech', 'Research software', 'Medical imaging', 'Graph neural networks', 'Internet of Things', 'Quantum computing', 'Faculty development programmes', 'Faculty recruitment'],
+  founder: { '@id': `${site.url}/#founder` },
   owns: products.filter((p) => p.status === 'live').map((p) => ({ '@type': 'WebSite', name: p.name, url: p.url })),
+}
+
+const founder = site.leadership[0]
+const founderLd = {
+  '@type': 'Person',
+  '@id': `${site.url}/#founder`,
+  name: founder.name,
+  jobTitle: founder.role,
+  worksFor: { '@id': `${site.url}/#organization` },
+  image: `${site.url}${founder.photo}`,
+  sameAs: founder.links.map((l) => l.url),
 }
 
 export function structuredData(m: PageMeta) {
   const graph: Record<string, unknown>[] = [organization]
+  if (m.path === '/' || m.path === '/about') graph.push(founderLd)
+  if (m.path === '/') {
+    graph.push({
+      '@type': 'VideoObject',
+      name: 'UKQAAI Technologies — company introduction',
+      description: 'A 30-second introduction to UKQAAI Technologies: AI and machine learning, software and SaaS, EdTech, research computing, training and FDPs, HR services for faculty, IoT and quantum R&D, and our platforms AcadexMatch and TheSchoolTeacher.',
+      thumbnailUrl: [`${site.url}/media/ukqaai-promo-poster.jpg`, `${site.url}/media/ukqaai-promo-light-poster.jpg`],
+      contentUrl: `${site.url}/media/ukqaai-promo.mp4`,
+      uploadDate: '2026-12-07T12:00:00+05:30',
+      duration: 'PT30S',
+      publisher: { '@id': `${site.url}/#organization` },
+    })
+  }
+  if (m.path === '/about') graph.push({ '@type': 'AboutPage', url: absoluteUrl(m.path), name: m.title, about: { '@id': `${site.url}/#organization` } })
+  if (m.path === '/contact') graph.push({ '@type': 'ContactPage', url: absoluteUrl(m.path), name: m.title, about: { '@id': `${site.url}/#organization` } })
+  if (m.path === '/products') {
+    graph.push({
+      '@type': 'ItemList',
+      name: 'UKQAAI platforms',
+      itemListElement: products.map((p, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: {
+          '@type': 'SoftwareApplication',
+          name: p.name,
+          description: p.tagline,
+          url: p.url,
+          applicationCategory: 'BusinessApplication',
+          operatingSystem: 'Web',
+          publisher: { '@id': `${site.url}/#organization` },
+        },
+      })),
+    })
+  }
+  if (m.path.endsWith('/schedule')) {
+    graph.push({
+      '@type': 'Course',
+      name: '90-Day Engineering Internship Programme',
+      description: `A ${scheduleFacts.totalDays}-day, ${scheduleFacts.totalWeeks}-week remote internship with tracks in ${trackPlans.map((t) => t.short).join(', ')}: foundations, a six-week track syllabus, a guided project and a final review.`,
+      provider: { '@id': `${site.url}/#organization` },
+      url: absoluteUrl(m.path),
+      inLanguage: 'en',
+      educationalLevel: 'Undergraduate engineering students',
+      teaches: trackPlans.map((t) => t.title),
+      hasCourseInstance: [{ '@type': 'CourseInstance', courseMode: 'online', courseWorkload: 'P90D', instructor: { '@id': `${site.url}/#founder` } }],
+    })
+  }
   if (m.path === '/') {
     graph.push({
       '@type': 'WebSite',

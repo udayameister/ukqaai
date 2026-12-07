@@ -31,6 +31,8 @@ export interface JobOpening {
   process: { title: string; description: string }[]
   yearOptions: string[]
   seoDescription: string
+  /** Short search title (about 50 characters). */
+  seoTitle?: string
 }
 
 export const jobs: JobOpening[] = [
@@ -97,7 +99,8 @@ export const jobs: JobOpening[] = [
     ],
     yearOptions: ['Pre-final year (3rd year)', 'Final year (4th year)'],
     seoDescription:
-      'Remote 2–3 month internship for pre-final and final year engineering students in AI & ML, web development, research computing, data analytics and IoT. Apply online.',
+      'Remote 2–3 month internship for pre-final and final year engineering students: AI & ML, web, research, data analytics and IoT. 90-day syllabus. Apply online.',
+    seoTitle: 'Engineering Internship (2–3 Months) — Apply Online',
   },
 ]
 

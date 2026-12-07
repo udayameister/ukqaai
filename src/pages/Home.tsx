@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { HeroBackdrop } from '@/sections/HeroBackdrop'
-import { HeroGlobe } from '@/sections/HeroGlobe'
+import { HeroVideo } from '@/sections/HeroVideo'
 import { CountUp, Marquee, RotatingWords } from '@/components/Motion'
 import { CTASection } from '@/components/CTASection'
 import { ServiceCard } from '@/components/ServiceCard'
@@ -69,19 +69,9 @@ export default function Home() {
               <ButtonLink to="/contact" variant="secondary" icon={null}>Contact Our Team</ButtonLink>
             </div>
           </div>
-          <div className="relative mx-auto aspect-square w-full max-w-[560px]" aria-hidden="true">
-            <div className="absolute inset-[6%] rounded-full bg-[radial-gradient(circle,var(--glow),transparent_70%)]" />
-            <HeroGlobe />
-            {[
-              { label: 'Machine Learning', cls: 'left-[2%] top-[14%]' },
-              { label: 'Research', cls: 'right-[4%] top-[8%]' },
-              { label: 'Software', cls: 'right-[0%] bottom-[18%]' },
-              { label: 'Quantum R&D', cls: 'left-[0%] bottom-[12%]' },
-            ].map((c, i) => (
-              <span key={c.label} className={`card anim-float absolute hidden px-3 py-1.5 text-xs font-semibold text-fg shadow-lg shadow-black/10 backdrop-blur sm:block ${c.cls}`} style={{ animationDelay: `${i * -1.7}s` }}>
-                {c.label}
-              </span>
-            ))}
+          <div className="hero-rise relative mx-auto w-full max-w-[540px]">
+            <div className="absolute -inset-[8%] rounded-full bg-[radial-gradient(circle,var(--glow),transparent_70%)]" aria-hidden="true" />
+            <HeroVideo />
           </div>
         </div>
 

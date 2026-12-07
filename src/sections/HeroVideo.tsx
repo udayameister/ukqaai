@@ -91,7 +91,7 @@ export function HeroVideo() {
         type="button"
         onClick={toggle}
         aria-label={playing ? 'Pause company video' : 'Play company video'}
-        className="absolute bottom-4 right-4 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-black/45 text-white backdrop-blur transition hover:bg-black/65"
+        className="absolute bottom-4 right-4 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-[#5a1027]/80 text-white backdrop-blur transition hover:bg-[#5a1027] dark:bg-black/45 dark:hover:bg-black/65"
       >
         <Icon name={playing ? 'pause' : 'playSolid'} className="h-5 w-5" />
       </button>

@@ -16,7 +16,32 @@ export const site = {
    * never shows the "Private Limited" suffix publicly.
    */
   incorporated: false,
-  legalName: 'UKQAAI Technologies Private Limited',
+  legalName: 'UKQAAI Technologies',
+
+  /** Government registration (from the Udyam Registration Certificate). Shown in the footer and on the About page. */
+  registration: {
+    udyamNumber: 'UDYAM-TN-04-0144066',
+    enterpriseType: 'Micro enterprise',
+    classificationYear: '2026-27',
+    majorActivity: 'Services',
+    constitution: 'Sole proprietorship',
+    registeredOn: '2 December 2026',
+    registeredOnIso: '2026-12-02',
+    establishedIso: '2026-12-01',
+    authority: 'Ministry of Micro, Small and Medium Enterprises (MSME), Government of India',
+    registeredOffice: 'Melapalayam, Panruti, Cuddalore District, Tamil Nadu 607106, India',
+    verifyUrl: 'https://udyamregistration.gov.in',
+    activities: [
+      'Computer programming and custom software development (NIC 62011)',
+      'Web-page designing (NIC 62012)',
+      'Software support and maintenance (NIC 62013)',
+      'Computer consultancy and IT facilities management (NIC 62020)',
+      'Other information technology and computer services (NIC 62099)',
+      'Software publishing (NIC 58202)',
+      'Web portals (NIC 63122)',
+      'Education and training services (NIC 85499)',
+    ],
+  },
 
   tagline: 'Quantum and AI solution for everything',
   slogan: 'Engineering Intelligence. Empowering Innovation.',

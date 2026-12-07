@@ -39,7 +39,15 @@ export function Footer() {
       </div>
       <div className="border-t border-line">
         <div className="container-x flex flex-col gap-3 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {displayLegalName}. All rights reserved.</p>
+          <div className="space-y-1">
+            <p>© {new Date().getFullYear()} {displayLegalName}. All rights reserved.</p>
+            <p>
+              <Link to="/about#registration" className="inline-flex items-center gap-1.5 hover:text-fg">
+                <Icon name="shield" className="h-3.5 w-3.5 text-brand" />
+                Udyam registered MSME (Govt. of India) · {site.registration.udyamNumber}
+              </Link>
+            </p>
+          </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <VisitCounter />
             {analyticsEnabled() && (

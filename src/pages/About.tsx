@@ -128,6 +128,56 @@ export default function About() {
         </div>
       </Section>
 
+      <Section labelledBy="registration-title" id="registration" className="scroll-mt-28">
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
+          <div className="reveal">
+            <p className="eyebrow mb-4">Company registration</p>
+            <h2 id="registration-title" className="text-3xl font-semibold">A registered MSME, Government of India.</h2>
+            <p className="mt-5 text-muted">
+              {site.legalName} is registered under Udyam with the {site.registration.authority}, as a {site.registration.enterpriseType.toLowerCase()} providing services.
+            </p>
+            <p className="mt-4 text-sm text-muted">
+              Anyone can check our registration on the official{' '}
+              <a href={site.registration.verifyUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand hover:underline">
+                Udyam Registration portal<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+              : choose <span className="font-semibold text-fg">Print/Verify → Verify Udyam Registration Number</span> and enter{' '}
+              <span className="font-semibold text-fg">{site.registration.udyamNumber}</span>.
+            </p>
+          </div>
+          <div className="card reveal p-7">
+            <div className="flex items-center gap-3">
+              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-brand/20 bg-brand/10 text-brand"><Icon name="shield" className="h-5 w-5" /></span>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted">Udyam Registration Number</p>
+                <p className="font-display text-xl font-semibold tracking-wide text-fg">{site.registration.udyamNumber}</p>
+              </div>
+            </div>
+            <dl className="mt-6 divide-y divide-line text-sm">
+              {[
+                ['Name of enterprise', site.legalName],
+                ['Constitution', site.registration.constitution],
+                ['Enterprise type', `${site.registration.enterpriseType} (${site.registration.classificationYear})`],
+                ['Major activity', site.registration.majorActivity],
+                ['Date of Udyam registration', site.registration.registeredOn],
+                ['Registered office', site.registration.registeredOffice],
+              ].map(([k, v]) => (
+                <div key={k} className="grid gap-1 py-3 sm:grid-cols-[13rem_1fr]">
+                  <dt className="font-semibold text-fg">{k}</dt>
+                  <dd className="text-muted">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-muted">Registered activities</p>
+            <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+              {site.registration.activities.map((a) => (
+                <li key={a} className="flex gap-2 text-sm text-muted"><Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-brand" />{a}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </Section>
+
       <Section labelledBy="ethics-title">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
           <div className="reveal">

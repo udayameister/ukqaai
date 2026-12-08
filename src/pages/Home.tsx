@@ -51,7 +51,15 @@ export default function Home() {
       <section className="relative flex min-h-[calc(100svh-104px)] flex-col overflow-hidden" aria-labelledby="hero-title">
         <HeroBackdrop />
         <div className="container-x relative grid flex-1 items-center gap-10 pb-10 pt-10 sm:pt-14 lg:grid-cols-[1.1fr_1fr] lg:pb-16">
-          <div className="hero-rise">
+          <div className="hero-rise min-w-0">
+            <Link
+              to="/careers/engineering-internship"
+              className="group mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-brand/30 bg-brand/10 py-1.5 pl-1.5 pr-4 text-sm font-semibold text-fg transition hover:border-brand/60 hover:bg-brand/15"
+            >
+              <span className="rounded-full bg-brand px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-white">Internship</span>
+              <span className="truncate"><span className="hidden sm:inline">Applications open for engineering students — </span>Apply now</span>
+              <Icon name="arrowRight" className="h-4 w-4 shrink-0 text-brand transition group-hover:translate-x-0.5" />
+            </Link>
             <p className="eyebrow mb-6">
               <span className="h-px w-8 bg-brand" aria-hidden="true" /> AI · Software · Research · Training
             </p>

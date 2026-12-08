@@ -47,7 +47,7 @@ export const jobs: JobOpening[] = [
     duration: '2 to 3 months',
     durationOptions: ['2 months', '3 months'],
     commitment: 'Flexible, around 15–20 hours per week, planned around your academic schedule',
-    stipend: 'Details shared with shortlisted candidates',
+    stipend: 'Unpaid internship (no stipend). No fee is charged to students at any stage.',
     startDate: 'Rolling batches — choose your preferred start month in the form',
     datePosted: '2026-11-05',
     applyBy: '',

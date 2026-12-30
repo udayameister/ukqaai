@@ -4,6 +4,11 @@ import { services } from '@/data/services'
 import { products } from '@/data/products'
 import { openJobs } from '@/data/careers'
 import { trackPlans, scheduleFacts } from '@/data/internshipSchedule'
+import { technologies } from '@/data/technologies'
+import { solutions } from '@/data/solutions'
+import { posts } from '@/data/news'
+import { programmes } from '@/data/training'
+import { publications } from '@/data/research'
 
 /** Public URL for a route — trailing slash to match GitHub Pages folder URLs. */
 export const absoluteUrl = (path: string) => `${site.url}${path === '/' ? '/' : `${path}/`}`
@@ -151,6 +156,59 @@ export function structuredData(m: PageMeta) {
       url: absoluteUrl(m.path),
     })
   }
+  const page = absoluteUrl(m.path)
+  const org = { '@id': `${site.url}/#organization` }
+  const founderRef = { '@id': `${site.url}/#founder` }
+  const tech = technologies.find((t) => `/technology/${t.slug}` === m.path)
+  if (tech) graph.push({ '@type': 'Service', name: tech.title, serviceType: tech.title, description: tech.seoDescription, provider: org, areaServed: 'Worldwide', url: page })
+  const sol = solutions.find((x) => `/solutions/${x.slug}` === m.path)
+  if (sol) graph.push({ '@type': 'Service', name: `${sol.title} solutions`, serviceType: sol.title, description: sol.seoDescription, provider: org, areaServed: 'Worldwide', url: page })
+  if (m.path === '/technology' || m.path === '/solutions') {
+    const list = m.path === '/technology' ? technologies.map((t) => ({ n: t.title, u: `/technology/${t.slug}` })) : solutions.map((x) => ({ n: x.title, u: `/solutions/${x.slug}` }))
+    graph.push({ '@type': 'CollectionPage', url: page, name: m.title, mainEntity: { '@type': 'ItemList', itemListElement: list.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.n, url: absoluteUrl(x.u) })) } })
+  }
+  const prod = products.find((x) => `/products/${x.id}` === m.path)
+  if (prod) {
+    graph.push({
+      '@type': 'SoftwareApplication', name: prod.name, description: prod.description, url: prod.url, sameAs: page,
+      applicationCategory: 'BusinessApplication', applicationSubCategory: 'Recruitment', operatingSystem: 'Web',
+      featureList: prod.highlights, publisher: org, creator: org,
+    })
+  }
+  if (m.path === '/training') {
+    graph.push({
+      '@type': 'ItemList', name: 'UKQAAI training programmes',
+      itemListElement: programmes.filter((x) => x.id !== 'internships').map((x, i) => ({
+        '@type': 'ListItem', position: i + 1,
+        item: { '@type': 'Course', name: x.title, description: x.description, provider: org, url: `${page}#${x.id}`, teaches: x.topics, educationalLevel: x.audience, inLanguage: 'en',
+          hasCourseInstance: [{ '@type': 'CourseInstance', courseMode: ['online', 'onsite'], instructor: founderRef }] },
+      })),
+    })
+  }
+  if (m.path === '/research') {
+    graph.push({
+      '@type': 'ItemList', name: 'Publications',
+      itemListElement: publications.map((x, i) => ({
+        '@type': 'ListItem', position: i + 1,
+        item: { '@type': 'ScholarlyArticle', headline: x.title, name: x.title, datePublished: x.year, isPartOf: { '@type': 'Periodical', name: x.venue }, author: founderRef, keywords: x.topics.join(', '),
+          ...(x.doi ? { sameAs: `https://doi.org/${x.doi}`, identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: x.doi } } : {}) },
+      })),
+    })
+  }
+  if (m.path === '/news') {
+    graph.push({ '@type': 'Blog', '@id': `${page}#blog`, url: page, name: 'UKQAAI News & Insights', publisher: org, inLanguage: 'en',
+      blogPost: posts.map((x) => ({ '@type': 'BlogPosting', headline: x.title, url: absoluteUrl(`/news/${x.slug}`), datePublished: x.dateLabel ?? x.date })) })
+  }
+  const post = posts.find((x) => `/news/${x.slug}` === m.path)
+  if (post) {
+    graph.push({
+      '@type': 'BlogPosting', headline: post.title, description: post.excerpt, url: page, mainEntityOfPage: page,
+      datePublished: post.dateLabel ?? post.date, ...(post.dateLabel ? {} : { dateModified: post.date }),
+      articleSection: post.category, inLanguage: 'en',
+      author: post.author.includes('UKQAAI') ? org : { ...founderLd, '@id': undefined, '@type': 'Person', url: `${site.url}/about/` },
+      publisher: org, image: `${site.url}/images/logo-512.png`, isPartOf: { '@id': `${site.url}/news/#blog` },
+    })
+  }
   return { '@context': 'https://schema.org', '@graph': graph }
 }
 
@@ -166,7 +224,7 @@ export function headTags(m: PageMeta): HeadTag[] {
   const tags: HeadTag[] = [
     { tag: 'meta', attrs: { name: 'description', content: m.description } },
     { tag: 'meta', attrs: { name: 'robots', content: m.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large' } },
-    { tag: 'meta', attrs: { property: 'og:type', content: 'website' } },
+    { tag: 'meta', attrs: { property: 'og:type', content: m.path.startsWith('/news/') ? 'article' : 'website' } },
     { tag: 'meta', attrs: { property: 'og:site_name', content: site.name } },
     { tag: 'meta', attrs: { property: 'og:locale', content: site.locale } },
     { tag: 'meta', attrs: { property: 'og:title', content: title } },
@@ -180,6 +238,11 @@ export function headTags(m: PageMeta): HeadTag[] {
     { tag: 'meta', attrs: { name: 'twitter:description', content: m.description } },
     { tag: 'meta', attrs: { name: 'twitter:image', content: image } },
   ]
+  const post = posts.find((x) => `/news/${x.slug}` === m.path)
+  if (post) {
+    if (!post.dateLabel) tags.push({ tag: 'meta', attrs: { property: 'article:published_time', content: post.date } })
+    tags.push({ tag: 'meta', attrs: { property: 'article:section', content: post.category } })
+  }
   if (site.verification.google) tags.push({ tag: 'meta', attrs: { name: 'google-site-verification', content: site.verification.google } })
   if (site.verification.bing) tags.push({ tag: 'meta', attrs: { name: 'msvalidate.01', content: site.verification.bing } })
   if (!m.noindex) {

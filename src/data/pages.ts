@@ -36,7 +36,7 @@ const servicePages: PageMeta[] = services.map((s) => ({
 export const pages: PageMeta[] = [
   {
     path: '/',
-    title: 'UKQAAI Technologies | Engineering Intelligence. Empowering Innovation.',
+    title: 'UKQAAI Technologies | AI, Software, Research & EdTech',
     fullTitle: true,
     description:
       'UKQAAI Technologies: research-driven AI, machine learning, generative AI, software engineering, scientific computing and education technology.',

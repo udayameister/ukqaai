@@ -133,7 +133,7 @@ export const solutions: Solution[] = [
     ],
     technologies: ['scientific-computing', 'machine-learning', 'artificial-intelligence'],
     services: ['research-computing', 'training'],
-    seoTitle: 'Research Software and Scientific Computing Solutions',
+    seoTitle: 'Research Software & Scientific Computing',
     seoDescription: 'Research software, model benchmarking, graph neural networks and research methodology training for labs and institutes.',
   },
   {
@@ -156,7 +156,7 @@ export const solutions: Solution[] = [
     ],
     technologies: ['software-engineering', 'ai-agents', 'generative-ai'],
     services: ['software-development', 'artificial-intelligence'],
-    seoTitle: 'Software and AI Solutions for Startups and Enterprises',
+    seoTitle: 'AI & Software for Startups and Enterprises',
     seoDescription: 'MVP development, process automation, AI readiness and cloud engineering for startups and established enterprises.',
   },
 ]

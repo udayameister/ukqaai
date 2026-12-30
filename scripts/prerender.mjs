@@ -28,6 +28,14 @@ for (const r of extraRoutes) {
   write(r.path, path.join(dist, r.path.slice(1), 'index.html'))
   console.log('  prerendered', r.path, '(not in sitemap)')
 }
+// Old URLs that moved: a static redirect page (GitHub Pages has no server redirects).
+const redirects = { '/industries': '/solutions/' }
+for (const [from, to] of Object.entries(redirects)) {
+  const out = path.join(dist, from.slice(1), 'index.html')
+  fs.mkdirSync(path.dirname(out), { recursive: true })
+  fs.writeFileSync(out, `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="${SITE}${to}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${to}"></head><body><p>This page has moved to <a href="${to}">${SITE}${to}</a>.</p></body></html>`)
+  console.log('  redirect', from, '->', to)
+}
 write('/404', path.join(dist, '404.html'))
 console.log('  prerendered /404 -> 404.html')
 

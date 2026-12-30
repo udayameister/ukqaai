@@ -4,17 +4,15 @@ import { Icon } from '@/components/Icon'
 import { mapsLink } from '@/components/OfficeMap'
 import { OPEN_COOKIE_SETTINGS } from '@/components/CookieBanner'
 import { displayLegalName, site } from '@/config/site'
-import { footerNav } from '@/data/navigation'
-import { services } from '@/data/services'
-import { products } from '@/data/products'
+import { footerColumns } from '@/data/navigation'
 import { analyticsEnabled } from '@/utils/analytics'
 import { VisitCounter } from '@/components/VisitCounter'
 
 export function Footer() {
   const socials = site.social.filter((s) => s.url)
   return (
-    <footer className="border-t border-line bg-surface/40">
-      <div className="container-x grid gap-12 py-16 lg:grid-cols-[1.4fr_repeat(4,1fr)]">
+    <footer className="border-t border-line bg-surface-2">
+      <div className="container-x grid gap-12 py-16 lg:grid-cols-[1.5fr_3fr]">
         <div className="max-w-sm">
           <Link to="/" className="inline-block rounded-lg"><Logo showTagline /></Link>
           <p className="mt-5 text-sm text-muted">{site.description}</p>
@@ -32,10 +30,9 @@ export function Footer() {
           )}
         </div>
 
-        <FooterCol title="Services" links={services.map((s) => ({ label: s.shortTitle, to: `/services/${s.slug}` }))} />
-        <FooterCol title="Products" links={[{ label: 'All products', to: '/products' }, ...products.map((p) => (p.status === 'coming-soon' ? { label: `${p.name} (soon)`, to: '/products' } : { label: p.name, to: p.url, external: true }))]} />
-        <FooterCol title="Company" links={footerNav.Company} />
-        <FooterCol title="Legal" links={footerNav.Legal} />
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
+          {footerColumns.map((c) => <FooterCol key={c.title} title={c.title} links={c.links} />)}
+        </div>
       </div>
       <div className="border-t border-line">
         <div className="container-x flex flex-col gap-3 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">

@@ -4,6 +4,11 @@ import { Icon, type IconName } from '@/components/Icon'
 import { CheckList, IconTile, Section, SectionHeader } from '@/components/ui'
 import { getPageMeta } from '@/data/pages'
 import { site } from '@/config/site'
+import { Link } from 'react-router-dom'
+import { ButtonLink } from '@/components/ui'
+import { PillarsSection } from '@/sections/Showcase'
+import { technologies } from '@/data/technologies'
+import { mapsLink } from '@/components/OfficeMap'
 
 const approach: { icon: IconName; title: string; text: string }[] = [
   { icon: 'compass', title: 'Understand first', text: 'We invest time in the problem, the people affected and the data available before proposing technology.' },
@@ -24,7 +29,7 @@ export default function About() {
   const m = getPageMeta('/about')
   return (
     <>
-      <PageHero crumbs={m.crumbs} eyebrow="About us" title={<>Intelligent technology, <span className="text-gradient">responsibly built.</span></>} intro={`${site.name} is a technology company working across artificial intelligence, software engineering, education technology and scientific research.`} />
+      <PageHero crumbs={m.crumbs} eyebrow="About us" title={<>Intelligent technology, <span className="text-brand">responsibly built.</span></>} intro={`${site.name} is a technology company working across artificial intelligence, software engineering, education technology and scientific research.`} />
 
       <Section labelledBy="overview-title">
         <div className="grid gap-12 lg:grid-cols-2">
@@ -186,6 +191,60 @@ export default function About() {
             <p className="mt-5 text-muted">Responsible AI is not a compliance checkbox for us. It is part of building systems people can trust.</p>
           </div>
           <div className="card reveal p-7"><CheckList items={ethics} /></div>
+        </div>
+      </Section>
+
+      <div className="border-t border-line" />
+      <PillarsSection />
+
+      <Section labelledBy="capabilities-title" className="section-tint border-y border-line">
+        <SectionHeader id="capabilities-title" eyebrow="Company capabilities" title="What we can do for you" intro="Eight technology areas, delivered through software engineering, research and training." />
+        <ul className="stagger grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {technologies.map((t) => (
+            <li key={t.slug} className="reveal"><Link to={`/technology/${t.slug}`} className="card card-hover flex h-full items-start gap-3 p-5"><Icon name={t.icon} className="mt-0.5 h-5 w-5 shrink-0 text-brand" /><span><span className="block font-semibold">{t.title}</span><span className="mt-1 block text-sm text-muted">{t.summary}</span></span></Link></li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section labelledBy="rnd-title">
+        <div className="grid gap-12 lg:grid-cols-2">
+          <div className="reveal">
+            <p className="eyebrow mb-4">Research & development</p>
+            <h2 id="rnd-title" className="text-3xl font-semibold">Research is part of how we work.</h2>
+            <p className="mt-4 text-lg text-muted">Our R&D focuses on graph neural networks for brain connectome analysis, medical imaging, physics-informed neural networks and scientific machine learning. Methods that prove themselves in peer-reviewed research inform the systems we build for clients and our own platforms.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <ButtonLink to="/research">Research & publications</ButtonLink>
+              <ButtonLink to="/research#collaborate" variant="secondary" icon={null}>Propose a research topic</ButtonLink>
+            </div>
+          </div>
+          <div className="reveal">
+            <p className="eyebrow mb-4">Business partnerships</p>
+            <h2 className="text-3xl font-semibold">Ways to work with us</h2>
+            <ul className="mt-6 space-y-4">
+              {[
+                ['handshake', 'Technology partnerships', 'Joint development of AI and software solutions with companies and product teams.'],
+                ['graduation', 'Academic partnerships', 'FDPs, workshops, internships and research collaboration with colleges and universities.'],
+                ['microscope', 'Research collaboration', 'Joint studies, publications and research software with labs, hospitals and institutes.'],
+                ['users', 'Institutional HR partnerships', 'Faculty recruitment and HR support for institutions in India and abroad.'],
+              ].map(([icon, title, text]) => (
+                <li key={title} className="flex gap-4"><span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand"><Icon name={icon as IconName} className="h-5 w-5" /></span><span><span className="block font-semibold">{title}</span><span className="mt-0.5 block text-sm text-muted">{text}</span></span></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </Section>
+
+      <Section labelledBy="contact-info-title" className="section-tint border-y border-line">
+        <div className="grid gap-8 lg:grid-cols-[1fr_2fr] lg:items-center">
+          <div className="reveal">
+            <p className="eyebrow mb-4">Contact information</p>
+            <h2 id="contact-info-title" className="text-3xl font-semibold">Get in touch</h2>
+          </div>
+          <div className="reveal grid gap-4 sm:grid-cols-3">
+            <a href={`mailto:${site.contact.email}`} className="card card-hover p-5"><Icon name="mail" className="h-5 w-5 text-brand" /><span className="mt-3 block text-sm text-muted">Email</span><span className="block font-semibold">{site.contact.email}</span></a>
+            <a href={mapsLink} target="_blank" rel="noopener noreferrer" className="card card-hover p-5"><Icon name="mapPin" className="h-5 w-5 text-brand" /><span className="mt-3 block text-sm text-muted">Location</span><span className="block font-semibold">Panruti, Tamil Nadu, India</span><span className="sr-only"> (opens Google Maps in a new tab)</span></a>
+            <Link to="/contact" className="card card-hover p-5"><Icon name="send" className="h-5 w-5 text-brand" /><span className="mt-3 block text-sm text-muted">Online</span><span className="block font-semibold">Contact form</span></Link>
+          </div>
         </div>
       </Section>
 

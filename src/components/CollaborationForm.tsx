@@ -17,7 +17,7 @@ export const collaborationOptions = {
     'Research software & data pipelines',
     'Other',
   ],
-  types: ['Joint research project', 'Co-authored publication', 'Funded / grant proposal', 'Student or PhD co-supervision', 'Research software development', 'Dataset analysis / consultancy', 'Workshop or training', 'Other'],
+  types: ['Joint research project', 'Co-authored publication', 'Funded / grant proposal', 'Research software development', 'Dataset analysis / consultancy', 'Workshop or training', 'Other'],
   data: ['Yes — data is available', 'Data collection is planned', 'No — need public datasets', 'Not sure yet'],
   funding: ['Funded', 'Grant application planned', 'Not funded yet', 'Not sure'],
   timelines: ['Within 1 month', '1–3 months', '3–6 months', 'More than 6 months', 'Flexible'],

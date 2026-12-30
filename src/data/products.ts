@@ -17,6 +17,10 @@ export interface Product {
   icon: IconName
   features: { title: string; description: string; icon: IconName }[]
   audience: string[]
+  /** Short capability list shown in product showcases. */
+  highlights: string[]
+  /** Product initials for the badge logo. */
+  monogram: string
 }
 
 export const productStatusLabels: Record<ProductStatus, string> = {
@@ -45,6 +49,8 @@ export const products: Product[] = [
       { title: 'Research opportunities', description: 'Research positions and fellowships alongside teaching roles.', icon: 'microscope' },
     ],
     audience: ['Faculty & job seekers', 'Researchers', 'Colleges & universities', 'Recruiters'],
+    highlights: ['Academic recruitment', 'Faculty job discovery', 'AI candidate matching', 'Resume optimisation', 'Research opportunities'],
+    monogram: 'AM',
   },
   {
     id: 'theschoolteacher',
@@ -57,10 +63,15 @@ export const products: Product[] = [
     status: 'coming-soon',
     icon: 'school',
     features: [
-      { title: 'Teaching job discovery', description: 'School teaching openings in one place.', icon: 'search' },
+      { title: 'Teacher recruitment', description: 'A simple way for schools to reach qualified teachers.', icon: 'building' },
+      { title: 'School job opportunities', description: 'School teaching openings gathered in one place.', icon: 'search' },
       { title: 'Teacher profiles', description: 'Profiles that highlight subjects, grades and experience.', icon: 'users' },
-      { title: 'School recruitment', description: 'A simple way for schools to reach qualified teachers.', icon: 'building' },
+      { title: 'Career services', description: 'Guidance for teachers on applications and career growth.', icon: 'briefcase' },
     ],
     audience: ['School teachers', 'Schools', 'Education recruiters'],
+    highlights: ['Teacher recruitment', 'School job opportunities', 'Teacher profiles', 'Career services'],
+    monogram: 'TS',
   },
 ]
+
+export const getProduct = (id: string) => products.find((p) => p.id === id)

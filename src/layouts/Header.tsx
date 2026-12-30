@@ -5,22 +5,89 @@ import { Logo } from '@/components/Logo'
 import { Icon } from '@/components/Icon'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import { ButtonLink, Badge } from '@/components/ui'
-import { mainNav } from '@/data/navigation'
+import { mainNav, menuData, type MenuKey } from '@/data/navigation'
+import { productStatusLabels } from '@/data/products'
+import { statusLabels } from '@/data/services'
 import { site } from '@/config/site'
 import { mapsLink } from '@/components/OfficeMap'
-import { services, statusLabels } from '@/data/services'
 
-const linkCls = ({ isActive }: { isActive: boolean }) =>
-  `rounded-full px-3.5 py-2 text-sm font-medium transition hover:text-fg ${isActive ? 'text-fg' : 'text-muted'}`
+const { technologies, solutions, products, services } = menuData
+
+const isActivePath = (pathname: string, to: string) => (to === '/' ? pathname === '/' : pathname === to || pathname.startsWith(`${to}/`))
+
+function MenuLink({ to, icon, title, text, badge }: { to: string; icon: Parameters<typeof Icon>[0]['name']; title: string; text?: string; badge?: string }) {
+  return (
+    <Link to={to} className="group flex gap-3 rounded-xl p-3 transition hover:bg-surface-2">
+      <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand"><Icon name={icon} className="h-[18px] w-[18px]" /></span>
+      <span className="min-w-0">
+        <span className="flex items-center gap-2 text-sm font-semibold text-fg group-hover:text-brand">{title}{badge && <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[0.65rem] font-semibold text-amber-800 dark:text-amber-300">{badge}</span>}</span>
+        {text && <span className="mt-0.5 line-clamp-2 block text-xs leading-relaxed text-muted">{text}</span>}
+      </span>
+    </Link>
+  )
+}
+
+function MegaMenu({ menu }: { menu: MenuKey }) {
+  if (menu === 'technology') {
+    return (
+      <div className="grid gap-6 p-5 lg:grid-cols-[1fr_260px]">
+        <ul className="grid gap-1 sm:grid-cols-2">
+          {technologies.map((t) => (
+            <li key={t.slug}><MenuLink to={`/technology/${t.slug}`} icon={t.icon} title={t.title} text={t.summary} /></li>
+          ))}
+        </ul>
+        <div className="flex flex-col justify-between rounded-xl bg-surface-2 p-5">
+          <div>
+            <p className="eyebrow">Technology</p>
+            <p className="mt-3 text-sm text-muted">Eight technology areas behind our products, research and client solutions.</p>
+          </div>
+          <Link to="/technology" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand hover:underline">Technology overview <Icon name="arrowRight" className="h-4 w-4" /></Link>
+        </div>
+      </div>
+    )
+  }
+  if (menu === 'products') {
+    return (
+      <div className="p-4">
+        <ul className="grid gap-1">
+          {products.map((p) => (
+            <li key={p.id}><MenuLink to={`/products/${p.id}`} icon={p.icon} title={p.name} text={p.tagline} badge={p.status !== 'live' ? productStatusLabels[p.status] : undefined} /></li>
+          ))}
+        </ul>
+        <Link to="/products" className="mt-2 flex items-center justify-between rounded-xl bg-surface-2 px-4 py-3 text-sm font-semibold text-fg hover:text-brand">All products <Icon name="arrowRight" className="h-4 w-4" /></Link>
+      </div>
+    )
+  }
+  return (
+    <div className="grid gap-6 p-5 md:grid-cols-2">
+      <div>
+        <p className="eyebrow px-3">By industry</p>
+        <ul className="mt-2 grid gap-1">
+          {solutions.map((s) => <li key={s.slug}><MenuLink to={`/solutions/${s.slug}`} icon={s.icon} title={s.short} /></li>)}
+        </ul>
+      </div>
+      <div>
+        <p className="eyebrow px-3">By service</p>
+        <ul className="mt-2 grid gap-1">
+          {services.map((s) => <li key={s.slug}><MenuLink to={`/services/${s.slug}`} icon={s.icon} title={s.shortTitle} badge={s.status !== 'available' ? statusLabels[s.status] : undefined} /></li>)}
+        </ul>
+        <Link to="/solutions" className="mt-2 flex items-center justify-between rounded-xl bg-surface-2 px-4 py-3 text-sm font-semibold text-fg hover:text-brand">All solutions <Icon name="arrowRight" className="h-4 w-4" /></Link>
+      </div>
+    </div>
+  )
+}
+
+const menuWidth: Record<MenuKey, string> = { technology: 'w-[min(94vw,880px)]', products: 'w-[min(92vw,420px)]', solutions: 'w-[min(94vw,720px)]' }
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false)
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [openMenu, setOpenMenu] = useState<MenuKey | null>(null)
   const [scrolled, setScrolled] = useState(false)
   const { pathname } = useLocation()
-  const menuRef = useRef<HTMLDivElement>(null)
+  const navRef = useRef<HTMLElement>(null)
+  const closeTimer = useRef<number | undefined>(undefined)
 
-  useEffect(() => { setMobileOpen(false); setMenuOpen(false) }, [pathname])
+  useEffect(() => { setMobileOpen(false); setOpenMenu(null) }, [pathname])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -30,8 +97,8 @@ export function Header() {
   }, [])
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setMenuOpen(false); setMobileOpen(false) } }
-    const onClick = (e: MouseEvent) => { if (menuRef.current && !menuRef.current.contains(e.target as Node)) setMenuOpen(false) }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpenMenu(null); setMobileOpen(false) } }
+    const onClick = (e: MouseEvent) => { if (navRef.current && !navRef.current.contains(e.target as Node)) setOpenMenu(null) }
     document.addEventListener('keydown', onKey)
     document.addEventListener('mousedown', onClick)
     return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('mousedown', onClick) }
@@ -39,70 +106,72 @@ export function Header() {
 
   useEffect(() => { document.body.style.overflow = mobileOpen ? 'hidden' : '' }, [mobileOpen])
 
+  const hoverOpen = (m: MenuKey) => { window.clearTimeout(closeTimer.current); setOpenMenu(m) }
+  const hoverClose = () => { closeTimer.current = window.setTimeout(() => setOpenMenu(null), 160) }
+
   return (
-    <header className={`sticky top-0 z-50 border-b transition-colors duration-300 ${scrolled || mobileOpen ? 'border-line bg-bg/85 backdrop-blur-xl' : 'border-transparent bg-transparent'}`}>
-      <div className="border-b border-line bg-[var(--bar-bg)] text-[var(--bar-fg)]">
+    <header className={`sticky top-0 z-50 border-b bg-bg/95 backdrop-blur-xl transition-shadow ${scrolled || mobileOpen ? 'border-line shadow-[0_6px_24px_-18px_rgb(11_27_63/0.35)]' : 'border-line'}`}>
+      <div className="bg-[var(--bar-bg)] text-[var(--bar-fg)]">
         <div className="container-x flex h-8 items-center justify-between gap-4 text-xs">
           <a href={`mailto:${site.contact.email}`} className="inline-flex items-center gap-1.5 font-medium hover:text-white">
             <Icon name="mail" className="h-3.5 w-3.5 text-[var(--bar-icon)]" />{site.contact.email}
           </a>
-          <a href={mapsLink} target="_blank" rel="noopener noreferrer" className="hidden items-center gap-1.5 hover:text-white sm:inline-flex">
-            <Icon name="mapPin" className="h-3.5 w-3.5 text-[var(--bar-icon)]" />Panruti, Tamil Nadu, India<span className="sr-only"> (opens Google Maps in a new tab)</span>
-          </a>
+          <div className="flex items-center gap-5">
+            <Link to="/careers/engineering-internship" className="hidden items-center gap-1.5 font-medium hover:text-white sm:inline-flex">
+              <Icon name="graduation" className="h-3.5 w-3.5 text-[var(--bar-icon)]" />Internships open
+            </Link>
+            <a href={mapsLink} target="_blank" rel="noopener noreferrer" className="hidden items-center gap-1.5 hover:text-white md:inline-flex">
+              <Icon name="mapPin" className="h-3.5 w-3.5 text-[var(--bar-icon)]" />Panruti, Tamil Nadu, India<span className="sr-only"> (opens Google Maps in a new tab)</span>
+            </a>
+          </div>
         </div>
       </div>
       <div className="container-x flex h-[72px] items-center justify-between gap-4">
-        <Link to="/" className="min-w-0 rounded-lg">
+        <Link to="/" className="min-w-0 rounded-lg" aria-label="UKQAAI Technologies home">
           <Logo />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center lg:flex">
+        <nav ref={navRef} aria-label="Main" className="hidden items-center xl:flex">
           {mainNav.map((item) =>
-            item.hasMenu ? (
-              <div key={item.to} className="relative" ref={menuRef}>
+            item.menu ? (
+              <div key={item.to} className="relative" onMouseEnter={() => hoverOpen(item.menu!)} onMouseLeave={hoverClose}>
                 <button
                   type="button"
-                  className={`inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-medium transition hover:text-fg ${pathname.startsWith('/services') ? 'text-fg' : 'text-muted'}`}
-                  aria-expanded={menuOpen}
-                  aria-controls="services-menu"
-                  onClick={() => setMenuOpen((o) => !o)}
+                  className={`inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium transition hover:text-brand ${isActivePath(pathname, item.to) ? 'text-brand' : 'text-fg'}`}
+                  aria-expanded={openMenu === item.menu}
+                  aria-controls={`menu-${item.menu}`}
+                  onClick={() => setOpenMenu((o) => (o === item.menu ? null : item.menu!))}
                 >
                   {item.label}
-                  <ChevronDown className={`h-4 w-4 transition ${menuOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
+                  <ChevronDown className={`h-4 w-4 transition ${openMenu === item.menu ? 'rotate-180' : ''}`} aria-hidden="true" />
                 </button>
-                {menuOpen && (
-                  <div id="services-menu" className="card absolute left-1/2 top-full mt-3 w-[min(92vw,680px)] -translate-x-1/2 p-3 shadow-2xl shadow-black/20">
-                    <ul className="grid gap-1 sm:grid-cols-2">
-                      {services.map((s) => (
-                        <li key={s.slug}>
-                          <Link to={`/services/${s.slug}`} className="flex gap-3 rounded-xl p-3 transition hover:bg-surface-2">
-                            <span className="mt-0.5 text-brand"><Icon name={s.icon} className="h-5 w-5" /></span>
-                            <span>
-                              <span className="block text-sm font-semibold text-fg">{s.shortTitle}</span>
-                              <span className="mt-0.5 block text-xs text-muted">{statusLabels[s.status]}</span>
-                            </span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                    <Link to="/services" className="mt-2 flex items-center justify-between rounded-xl bg-surface-2 px-4 py-3 text-sm font-semibold text-fg hover:text-brand">
-                      View all services <Icon name="arrowRight" className="h-4 w-4" />
-                    </Link>
+                {openMenu === item.menu && (
+                  <div id={`menu-${item.menu}`} className={`absolute left-1/2 top-full z-50 pt-3 ${menuWidth[item.menu]} ${item.menu === 'technology' ? '-translate-x-[38%]' : '-translate-x-1/2'}`}>
+                    <div className="card overflow-hidden shadow-2xl shadow-[rgb(11_27_63/0.18)]">
+                      <MegaMenu menu={item.menu} />
+                    </div>
                   </div>
                 )}
               </div>
             ) : (
-              <NavLink key={item.to} to={item.to} className={linkCls}>{item.label}</NavLink>
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === '/'}
+                className={({ isActive }) => `rounded-full px-3 py-2 text-sm font-medium transition hover:text-brand ${isActive ? 'text-brand' : 'text-fg'}`}
+              >
+                {item.label}
+              </NavLink>
             ),
           )}
         </nav>
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <ThemeToggle />
-          <span className="hidden sm:block"><ButtonLink to="/contact" icon={null}>Contact us</ButtonLink></span>
+          <span className="hidden sm:block"><ButtonLink to="/contact" icon={null}>Start a Project</ButtonLink></span>
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line xl:hidden"
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
@@ -113,31 +182,49 @@ export function Header() {
         </div>
       </div>
 
-      {mobileOpen && (
-        <nav id="mobile-menu" aria-label="Mobile" className="h-[calc(100dvh-104px)] overflow-y-auto border-t border-line bg-bg lg:hidden">
-          <div className="container-x py-6">
-            <p className="eyebrow mb-3">Services</p>
-            <ul className="grid gap-1 sm:grid-cols-2">
-              {services.map((s) => (
-                <li key={s.slug}>
-                  <Link to={`/services/${s.slug}`} className="flex items-center justify-between gap-3 rounded-xl px-3 py-3 hover:bg-surface-2">
-                    <span className="flex items-center gap-3 font-medium"><Icon name={s.icon} className="h-5 w-5 text-brand" />{s.shortTitle}</span>
-                    {s.status !== 'available' && <Badge tone={s.status === 'developing' ? 'amber' : 'violet'}>{statusLabels[s.status]}</Badge>}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <ul className="mt-6 border-t border-line pt-4">
-              {mainNav.filter((n) => !n.hasMenu).concat([{ label: 'Contact', to: '/contact' }]).map((n) => (
-                <li key={n.to}>
-                  <NavLink to={n.to} className="block rounded-xl px-3 py-3 font-display text-lg font-semibold hover:bg-surface-2">{n.label}</NavLink>
-                </li>
-              ))}
-            </ul>
-            <ButtonLink to="/contact" className="mt-6 w-full">Contact our team</ButtonLink>
-          </div>
-        </nav>
-      )}
+      {mobileOpen && <MobileMenu />}
     </header>
+  )
+}
+
+function MobileMenu() {
+  const [section, setSection] = useState<MenuKey | null>(null)
+  const sub: Record<MenuKey, { to: string; label: string; badge?: string }[]> = {
+    technology: [{ to: '/technology', label: 'Technology overview' }, ...technologies.map((t) => ({ to: `/technology/${t.slug}`, label: t.title }))],
+    products: [{ to: '/products', label: 'All products' }, ...products.map((p) => ({ to: `/products/${p.id}`, label: p.name, badge: p.status !== 'live' ? productStatusLabels[p.status] : undefined }))],
+    solutions: [{ to: '/solutions', label: 'All solutions' }, ...solutions.map((s) => ({ to: `/solutions/${s.slug}`, label: s.short })), ...services.map((s) => ({ to: `/services/${s.slug}`, label: s.shortTitle }))],
+  }
+  return (
+    <nav id="mobile-menu" aria-label="Mobile" className="h-[calc(100dvh-104px)] overflow-y-auto border-t border-line bg-bg xl:hidden">
+      <div className="container-x py-4">
+        <ul>
+          {mainNav.map((n) => (
+            <li key={n.to} className="border-b border-line">
+              {n.menu ? (
+                <>
+                  <button type="button" aria-expanded={section === n.menu} onClick={() => setSection((s) => (s === n.menu ? null : n.menu!))} className="flex w-full items-center justify-between px-1 py-4 text-left font-display text-lg font-semibold">
+                    {n.label}<ChevronDown className={`h-5 w-5 transition ${section === n.menu ? 'rotate-180' : ''}`} aria-hidden="true" />
+                  </button>
+                  {section === n.menu && (
+                    <ul className="pb-3">
+                      {sub[n.menu].map((l) => (
+                        <li key={l.to}>
+                          <Link to={l.to} className="flex items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-muted hover:bg-surface-2 hover:text-fg">
+                            {l.label}{l.badge && <Badge tone="amber">{l.badge}</Badge>}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </>
+              ) : (
+                <NavLink to={n.to} end={n.to === '/'} className="block px-1 py-4 font-display text-lg font-semibold">{n.label}</NavLink>
+              )}
+            </li>
+          ))}
+        </ul>
+        <ButtonLink to="/contact" className="mt-6 w-full">Start a Project</ButtonLink>
+      </div>
+    </nav>
   )
 }

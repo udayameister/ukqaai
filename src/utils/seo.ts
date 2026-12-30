@@ -61,7 +61,7 @@ export function structuredData(m: PageMeta) {
       '@type': 'VideoObject',
       name: 'UKQAAI Technologies — company introduction',
       description: 'A 30-second introduction to UKQAAI Technologies: AI and machine learning, software and SaaS, EdTech, research computing, training and FDPs, HR services for faculty, IoT and quantum R&D, and our platforms AcadexMatch and TheSchoolTeacher.',
-      thumbnailUrl: [`${site.url}/media/ukqaai-promo-poster.jpg`, `${site.url}/media/ukqaai-promo-light-poster.jpg`],
+      thumbnailUrl: [`${site.url}/media/ukqaai-promo-poster.jpg`],
       contentUrl: `${site.url}/media/ukqaai-promo.mp4`,
       uploadDate: '2026-12-07T12:00:00+05:30',
       duration: 'PT30S',

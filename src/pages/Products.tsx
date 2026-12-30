@@ -1,22 +1,25 @@
 import { PageHero } from '@/components/PageHero'
-import { CTASection } from '@/components/CTASection'
-import { ProductCard } from '@/components/ProductCard'
 import { Section } from '@/components/ui'
-import { getPageMeta } from '@/data/pages'
+import { CTASection } from '@/components/CTASection'
+import { ProductRow } from '@/sections/Showcase'
 import { products } from '@/data/products'
 
 export default function Products() {
-  const m = getPageMeta('/products')
   return (
     <>
-      <PageHero crumbs={m.crumbs} eyebrow="Products & platforms" title={<>Platforms built and run <span className="text-gradient">by UKQAAI.</span></>} intro="Our products apply AI to real problems in education and careers. Each one is something we operate ourselves." />
-      <Section>
-        <h2 className="sr-only">Our products</h2>
-        <div className="grid gap-8">
-          {products.map((p, i) => <ProductCard key={p.id} product={p} featured={i === 0} />)}
+      <PageHero
+        crumbs={[{ name: 'Products', path: '/products' }]}
+        eyebrow="Products & platforms"
+        title="Digital platforms for education careers."
+        intro="We build and run our own platforms. They connect educators with the institutions that need them, using AI and modern software engineering."
+      />
+      <Section labelledBy="product-list">
+        <h2 id="product-list" className="sr-only">Our products</h2>
+        <div className="space-y-24">
+          {products.map((p, i) => <ProductRow key={p.id} product={p} reverse={i % 2 === 1} />)}
         </div>
       </Section>
-      <CTASection title="Want to build a platform with us?" text="We bring the same product engineering to client platforms — from first prototype to production." secondary={{ label: 'Software development services', to: '/services/software-development' }} />
+      <CTASection title="Want a platform like this for your organisation?" text="We design and build recruitment, learning and institutional platforms — secure, fast and ready to grow." primary={{ label: 'Start a Project', to: '/contact' }} secondary={{ label: 'Software engineering', to: '/technology/software-engineering' }} />
     </>
   )
 }

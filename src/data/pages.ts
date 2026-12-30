@@ -1,5 +1,9 @@
 import { services } from './services'
 import { openJobs } from './careers'
+import { technologies } from './technologies'
+import { solutions } from './solutions'
+import { products } from './products'
+import { posts } from './news'
 
 /**
  * SEO METADATA FOR EVERY PAGE.
@@ -32,10 +36,10 @@ const servicePages: PageMeta[] = services.map((s) => ({
 export const pages: PageMeta[] = [
   {
     path: '/',
-    title: 'UKQAAI Technologies: AI, Software & Research Company',
+    title: 'UKQAAI Technologies | Engineering Intelligence. Empowering Innovation.',
     fullTitle: true,
     description:
-      'UKQAAI Technologies is an AI development company delivering machine learning, software engineering, EdTech and research-driven technology solutions.',
+      'UKQAAI Technologies: research-driven AI, machine learning, generative AI, software engineering, scientific computing and education technology.',
     changefreq: 'weekly',
     priority: 1,
   },
@@ -58,9 +62,9 @@ export const pages: PageMeta[] = [
   ...servicePages,
   {
     path: '/products',
-    title: 'Products & Platforms — AcadexMatch and More',
+    title: 'Products: AcadexMatch & TheSchoolTeacher',
     description:
-      'Products and platforms by UKQAAI Technologies, including AcadexMatch, the AI-powered academic career and recruitment platform.',
+      'UKQAAI platforms: AcadexMatch for AI-powered academic recruitment, and TheSchoolTeacher for school teacher recruitment and careers.',
     crumbs: [{ name: 'Products', path: '/products' }],
     priority: 0.9,
   },
@@ -68,18 +72,73 @@ export const pages: PageMeta[] = [
     path: '/research',
     title: 'Research & Innovation',
     description:
-      'Research at UKQAAI: deep learning, medical imaging, brain connectomics, scientific machine learning and physics-informed neural networks.',
+      'Research at UKQAAI: brain connectome mapping, graph neural networks, schizophrenia and Alzheimer’s classification, medical imaging, PINNs and MRS.',
     crumbs: [{ name: 'Research', path: '/research' }],
     priority: 0.7,
   },
   {
-    path: '/industries',
-    title: 'Industries We Serve',
+    path: '/technology',
+    title: 'Technology: AI, ML, Generative AI, LLMs & More',
     description:
-      'AI and software solutions for education, healthcare research, IT, manufacturing, startups, enterprises and research organisations.',
-    crumbs: [{ name: 'Industries', path: '/industries' }],
+      'UKQAAI technology areas: AI, machine learning, generative AI, LLMs, AI agents, software engineering, scientific computing, IoT and emerging technologies.',
+    crumbs: [{ name: 'Technology', path: '/technology' }],
+    priority: 0.9,
+  },
+  ...technologies.map((t) => ({
+    path: `/technology/${t.slug}`,
+    title: t.seoTitle,
+    description: t.seoDescription,
+    crumbs: [{ name: 'Technology', path: '/technology' }, { name: t.title, path: `/technology/${t.slug}` }],
+    priority: 0.8,
+  })),
+  ...products.map((p) => ({
+    path: `/products/${p.id}`,
+    title: `${p.name}: ${p.tagline}`.length > 51 ? p.name : `${p.name}: ${p.tagline}`,
+    description: (p.id === 'acadexmatch'
+      ? 'AcadexMatch by UKQAAI: AI-powered academic recruitment — faculty job discovery, AI candidate matching, resume optimisation and research opportunities.'
+      : 'TheSchoolTeacher by UKQAAI: a school teacher recruitment and career platform with teacher profiles, school jobs and career services. In development.'),
+    crumbs: [{ name: 'Products', path: '/products' }, { name: p.name, path: `/products/${p.id}` }],
+    priority: 0.8,
+  })),
+  {
+    path: '/solutions',
+    title: 'Solutions by Industry and Service',
+    description:
+      'AI, software and EdTech solutions for education, healthcare research, IT, manufacturing, research organisations, startups and enterprises.',
+    crumbs: [{ name: 'Solutions', path: '/solutions' }],
+    priority: 0.9,
+  },
+  ...solutions.map((s) => ({
+    path: `/solutions/${s.slug}`,
+    title: s.seoTitle,
+    description: s.seoDescription,
+    crumbs: [{ name: 'Solutions', path: '/solutions' }, { name: s.short, path: `/solutions/${s.slug}` }],
+    priority: 0.7,
+  })),
+  {
+    path: '/training',
+    title: 'Training, FDPs & Workshops in AI',
+    description:
+      'Faculty development programmes, generative AI and deep learning workshops, ML training, research methodology, seminars and student internships.',
+    crumbs: [{ name: 'Training', path: '/training' }],
+    priority: 0.9,
+  },
+  {
+    path: '/news',
+    title: 'News & Insights',
+    description:
+      'UKQAAI news: research updates, publication announcements, product updates, workshop announcements, company news and articles on AI and technology.',
+    crumbs: [{ name: 'News & insights', path: '/news' }],
+    changefreq: 'weekly',
     priority: 0.7,
   },
+  ...posts.map((p) => ({
+    path: `/news/${p.slug}`,
+    title: p.title.length > 51 ? p.title.slice(0, p.title.lastIndexOf(' ', 50)).replace(/[:,—–-]\s*$/, '') : p.title,
+    description: p.excerpt.length > 160 ? `${p.excerpt.slice(0, 157)}…` : p.excerpt,
+    crumbs: [{ name: 'News & insights', path: '/news' }, { name: p.title, path: `/news/${p.slug}` }],
+    priority: 0.6,
+  })),
   {
     path: '/careers',
     title: 'Careers, Internships & Research Collaboration',

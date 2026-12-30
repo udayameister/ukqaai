@@ -9,32 +9,33 @@
    Light values live on :root, dark values on .dark.
    ------------------------------------------------------------------ */
 :root {
-  /* Day (light) theme — light maroon */
-  --bg: #fcf6f7;
+  /* Day (light) theme — white corporate: deep navy text, corporate blue accents */
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-2: #f7e9ec;
-  --fg: #2b0d16;
-  --muted: #6e4a54;
-  --line: rgb(122 18 48 / 0.12);
-  --brand: #8b1d3f; /* maroon */
-  --accent: #b4475f; /* rose */
-  --ring: #8b1d3f;
-  --glow: rgb(139 29 63 / 0.14);
-  --grad-a: #7a1a37;
-  --grad-b: #b23a5c;
-  --btn-shadow: rgb(122 26 55 / 0.45);
-  --mark-a: #8b1d3f;
-  --mark-b: #c2566f;
-  --node-a: #a23356;
-  --node-core: #e7a3b3;
-  --bar-bg: #5a1027;
-  --bar-fg: #f6dde3;
-  --bar-icon: #f2a7b8;
-  --cta-bg: #4a0d20;
-  --cta-glow-a: rgb(194 86 111 / 0.4);
-  --cta-glow-b: rgb(139 29 63 / 0.45);
-  --cta-fg: #f3d9df;
-  --selection: rgb(139 29 63 / 0.2);
+  --surface-2: #f1f6ff; /* light blue section background */
+  --fg: #0b1b3f; /* deep navy */
+  --muted: #4b5a78;
+  --line: rgb(11 27 63 / 0.1);
+  --brand: #1d5bd8; /* corporate blue */
+  --accent: #0f7ae5;
+  --ring: #1d5bd8;
+  --glow: rgb(29 91 216 / 0.12);
+  --grad-a: #1d5bd8;
+  --grad-b: #1d5bd8;
+  --btn-shadow: rgb(29 91 216 / 0.35);
+  --mark-a: #1d5bd8;
+  --mark-b: #5b6cff;
+  --node-a: #1d5bd8;
+  --node-core: #9cbcf7;
+  --bar-bg: #0b1b3f;
+  --bar-fg: #dbe5fb;
+  --bar-icon: #8fb2ff;
+  --cta-bg: #0b1b3f;
+  --cta-glow-a: rgb(61 123 255 / 0.28);
+  --cta-glow-b: rgb(29 91 216 / 0.28);
+  --cta-fg: #c9d6f2;
+  --selection: rgb(29 91 216 / 0.18);
+  --shadow-card: 0 1px 2px rgb(11 27 63 / 0.04), 0 8px 24px -16px rgb(11 27 63 / 0.18);
   color-scheme: light;
 }
 
@@ -64,6 +65,7 @@
   --cta-glow-b: rgb(138 92 255 / 0.3);
   --cta-fg: #c3cbe4;
   --selection: rgb(31 94 255 / 0.25);
+  --shadow-card: none;
   color-scheme: dark;
 }
 
@@ -125,7 +127,9 @@
   }
   .card {
     @apply rounded-2xl border border-line bg-surface;
+    box-shadow: var(--shadow-card);
   }
+  .section-tint { background: var(--surface-2); }
   .card-hover {
     @apply transition duration-300 hover:-translate-y-0.5 hover:border-brand/40;
     box-shadow: 0 1px 0 rgb(255 255 255 / 0.03) inset;
@@ -179,7 +183,7 @@
 @keyframes aurora-b { to { transform: translate(-160px, 60px) scale(.9); } }
 
 /* Animated gradient text */
-.text-gradient { background-image: linear-gradient(100deg, var(--brand) 0%, var(--accent) 50%, var(--brand) 100%); background-size: 200% auto; animation: shimmer 8s linear infinite; }
+
 @keyframes shimmer { to { background-position: 200% center; } }
 
 /* Hero entrance: staggered rise */
@@ -204,11 +208,7 @@
   background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), var(--glow), transparent 70%); }
 .card-hover:hover::before { opacity: 1; }
 
-/* Button sheen */
-.bg-brand-gradient { position: relative; overflow: hidden; }
-.bg-brand-gradient::after { content: ''; position: absolute; inset: 0; transform: translateX(-120%) skewX(-20deg);
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / .28), transparent); transition: transform .7s ease; }
-.bg-brand-gradient:hover::after { transform: translateX(120%) skewX(-20deg); }
+
 
 /* Marquee */
 .marquee-track { animation: marquee 38s linear infinite; }

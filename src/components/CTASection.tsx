@@ -10,7 +10,6 @@ export function CTASection({
     <section className="py-20 sm:py-24" aria-labelledby="cta-title">
       <div className="container-x">
         <div className="reveal relative overflow-hidden rounded-3xl bg-[var(--cta-bg)] px-6 py-14 text-center sm:px-12 sm:py-16">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,var(--cta-glow-a),transparent_60%),radial-gradient(ellipse_at_bottom_right,var(--cta-glow-b),transparent_55%)]" aria-hidden="true" />
           <div className="relative mx-auto max-w-2xl">
             <h2 id="cta-title" className="text-3xl font-semibold !text-white sm:text-4xl">{title}</h2>
             <p className="mt-4 text-lg text-[var(--cta-fg)]">{text}</p>

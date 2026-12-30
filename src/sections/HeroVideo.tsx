@@ -2,11 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { Icon } from '@/components/Icon'
 import { useMotionAllowed, whenIdle } from '@/hooks/useMotion'
 
-/** Two colour versions of the same video: navy for the dark theme, maroon for the light theme. */
-const VARIANTS = {
-  dark: { src: '/media/ukqaai-promo.mp4', poster: '/media/ukqaai-promo-poster.jpg' },
-  light: { src: '/media/ukqaai-promo-light.mp4', poster: '/media/ukqaai-promo-light-poster.jpg' },
-} as const
+/** The navy/blue company video suits both themes of the white corporate design. */
+const NAVY = { src: '/media/ukqaai-promo.mp4', poster: '/media/ukqaai-promo-poster.jpg' }
+const VARIANTS = { dark: NAVY, light: NAVY } as const
 type Theme = keyof typeof VARIANTS
 
 const currentTheme = (): Theme => (document.documentElement.classList.contains('dark') ? 'dark' : 'light')
